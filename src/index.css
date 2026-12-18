@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Brand typeface: TT Norms Pro.
+   The licensed files are NOT bundled. If /fonts/*.woff2 are missing the browser
+   falls back to Inter, then the system sans stack. See public/fonts/README.txt
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'TT Norms Pro';
+  src: url('/fonts/tt-norms-pro-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+  src: url('/fonts/tt-norms-pro-semibold.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    border-color: theme('colors.line');
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-accent/15 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+    border-radius: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* 88rem content shell, centred, with responsive gutters */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold leading-none transition-colors duration-200 ease-smooth;
+  }
+
+  .pill-lg {
+    @apply px-6 py-3.5;
+  }
+
+  .pill-md {
+    @apply px-5 py-3;
+  }
+
+  .pill-solid {
+    @apply bg-ink text-white hover:bg-accent;
+  }
+
+  .pill-outline {
+    @apply border border-line bg-white text-ink hover:border-ink/25 hover:bg-white;
+  }
+
+  .pill-ghost {
+    @apply text-ink hover:text-accent;
+  }
+
+  .pill-inverse {
+    @apply bg-white text-ink hover:bg-white/90;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grid-hairline {
+    background-image: linear-gradient(to right, theme('colors.line') 1px, transparent 1px),
+      linear-gradient(to bottom, theme('colors.line') 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  /* Marquee -------------------------------------------------------------- */
+  .marquee {
+    @apply relative overflow-hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: dimes-marquee 30s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .marquee::-webkit-scrollbar {
+      display: none;
+    }
+
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+@keyframes dimes-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
